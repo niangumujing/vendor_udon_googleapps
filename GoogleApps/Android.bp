@@ -1,0 +1,160 @@
+//
+// Prebuilt Google system app replacements for udon (Android 14 / arm64, presigned by Google).
+// Source: pixelos-aosp/vendor_gms-14 (branch fourteen).
+//
+
+android_app_import {
+    name: "PrebuiltBugle",
+    owner: "gms",
+    apk: "PrebuiltBugle/PrebuiltBugle.apk",
+    overrides: ["messaging"],
+    presigned: true,
+    preprocessed: true,
+    privileged: true,
+    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+    required: [
+        "privapp-permissions-udon-google-apps",
+    ],
+}
+
+android_app_import {
+    name: "GoogleDialer",
+    owner: "gms",
+    apk: "GoogleDialer/GoogleDialer.apk",
+    overrides: ["Dialer"],
+    presigned: true,
+    preprocessed: true,
+    privileged: true,
+    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+    required: [
+        "privapp-permissions-udon-google-apps",
+    ],
+}
+
+android_app_import {
+    name: "GoogleContacts",
+    owner: "gms",
+    apk: "GoogleContacts/GoogleContacts.apk",
+    overrides: ["Contacts", "Contacts2"],
+    presigned: true,
+    preprocessed: true,
+    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "PrebuiltDeskClockGoogle",
+    owner: "gms",
+    apk: "PrebuiltDeskClockGoogle/PrebuiltDeskClockGoogle.apk",
+    overrides: ["DeskClock"],
+    presigned: true,
+    preprocessed: true,
+    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+    required: [
+        "default-permissions-udon-google-apps",
+    ],
+}
+
+android_app_import {
+    name: "CalendarGooglePrebuilt",
+    owner: "gms",
+    apk: "CalendarGooglePrebuilt/CalendarGooglePrebuilt.apk",
+    overrides: ["Calendar2", "Calendar", "Etar"],
+    presigned: true,
+    preprocessed: true,
+    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "CalculatorGooglePrebuilt",
+    owner: "gms",
+    apk: "CalculatorGooglePrebuilt/CalculatorGooglePrebuilt.apk",
+    overrides: ["ExactCalculator"],
+    presigned: true,
+    preprocessed: true,
+    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "Photos",
+    owner: "gms",
+    apk: "Photos/Photos.apk",
+    overrides: ["Glimpse", "Gallery2"],
+    presigned: true,
+    preprocessed: true,
+    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "Chrome-Stub",
+    owner: "gms",
+    apk: "Chrome-Stub/Chrome-Stub.apk",
+    overrides: ["Browser2", "Jelly"],
+    presigned: true,
+    preprocessed: true,
+    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "TrichromeLibrary-Stub",
+    owner: "gms",
+    apk: "TrichromeLibrary-Stub/TrichromeLibrary-Stub.apk",
+    presigned: true,
+    preprocessed: true,
+    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "WebViewGoogle-Stub",
+    owner: "gms",
+    apk: "WebViewGoogle-Stub/WebViewGoogle-Stub.apk",
+    overrides: ["webview"],
+    presigned: true,
+    preprocessed: true,
+    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+prebuilt_etc {
+    name: "privapp-permissions-udon-google-apps",
+    src: "privapp-permissions-udon-google-apps.xml",
+    filename_from_src: true,
+    sub_dir: "permissions",
+    product_specific: true,
+}
+
+prebuilt_etc {
+    name: "default-permissions-udon-google-apps",
+    src: "default-permissions-udon-google-apps.xml",
+    filename_from_src: true,
+    sub_dir: "default-permissions",
+    product_specific: true,
+}
